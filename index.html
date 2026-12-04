@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SafeTalk360 — Smart HSE Communication & Safety Hub</title>
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0F172A">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -1020,6 +1025,41 @@
             }
         ];
 
+        // --- PERSISTENCE (localStorage) ---
+        const STORE_KEY = 'safetalk360-data-v1';
+        (function loadState() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+                if (!saved) return;
+                if (typeof saved.userPoints === 'number') userPoints = saved.userPoints;
+                if (Array.isArray(saved.reports)) reports = saved.reports;
+                if (Array.isArray(saved.feedbacks)) feedbacks = saved.feedbacks;
+                if (Array.isArray(saved.announcements)) announcements = saved.announcements;
+                if (Array.isArray(saved.briefings)) briefings = saved.briefings;
+                if (saved.inspectionData) {
+                    Object.keys(inspectionData).forEach(cat => {
+                        (saved.inspectionData[cat] || []).forEach(s => {
+                            const it = inspectionData[cat].find(i => i.id === s.id);
+                            if (it) it.status = s.status;
+                        });
+                    });
+                }
+            } catch (e) { console.warn('Gagal memuat data lokal', e); }
+        })();
+
+        let _lastSaved = '';
+        function saveState() {
+            try {
+                const json = JSON.stringify({ userPoints, reports, feedbacks, announcements, briefings, inspectionData });
+                if (json === _lastSaved) return;
+                localStorage.setItem(STORE_KEY, json);
+                _lastSaved = json;
+            } catch (e) { console.warn('Gagal menyimpan data lokal', e); }
+        }
+        setInterval(saveState, 1000);
+        window.addEventListener('beforeunload', saveState);
+        document.addEventListener('visibilitychange', () => { if (document.hidden) saveState(); });
+
         // --- 2. NAVIGATION & UI HELPERS ---
         function switchTab(tabName) {
             // Hide all sections
@@ -1621,6 +1661,12 @@
 
         // --- INITIALIZE APP ---
         window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('user-points').textContent = userPoints;
+            const lbInit = document.getElementById('leaderboard-user-pts');
+            if (lbInit) lbInit.textContent = userPoints;
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW gagal', err));
+            }
             renderAnnouncements();
             renderReportsTracker();
             renderInspectionChecklist();

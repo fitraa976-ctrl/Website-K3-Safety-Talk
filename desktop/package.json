@@ -1,0 +1,29 @@
+{
+  "name": "safetalk360-desktop",
+  "version": "1.0.0",
+  "description": "SafeTalk360 - Smart K3 Hub (Desktop)",
+  "main": "main.js",
+  "author": "SafeTalk360",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.safetalk360.desktop",
+    "productName": "SafeTalk360",
+    "files": ["main.js", "icon.png", "package.json"],
+    "directories": { "output": "dist" },
+    "win": {
+      "target": [{ "target": "portable", "arch": ["x64"] }],
+      "icon": "icon.png",
+      "artifactName": "SafeTalk360.exe"
+    },
+    "portable": { "artifactName": "SafeTalk360.exe" }
+  }
+}
