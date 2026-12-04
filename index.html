@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeTalk360 — Smart HSE Communication & Safety Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        hse: {
+                            slate: '#0F172A',
+                            emerald: '#059669',
+                            amber: '#D97706',
+                            orange: '#EA580C',
+                            red: '#DC2626'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar & Ticker Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 32s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Sound wave animation for audio briefing */
+        @keyframes soundbar {
+            0%, 100% { height: 6px; }
+            50% { height: 22px; }
+        }
+        .sound-bar {
+            animation: soundbar 0.8s ease-in-out infinite;
+        }
+        .sound-bar:nth-child(2) { animation-delay: 0.15s; }
+        .sound-bar:nth-child(3) { animation-delay: 0.3s; }
+        .sound-bar:nth-child(4) { animation-delay: 0.45s; }
+        .sound-bar:nth-child(5) { animation-delay: 0.2s; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-emerald-600 selection:text-white pb-20 md:pb-8">
+
+    <!-- ==================== TOP LIVE SAFETY TICKER ==================== -->
+    <div class="bg-slate-950 text-white text-xs sm:text-sm py-2 px-3 border-b border-slate-800 overflow-hidden flex items-center gap-3 sticky top-0 z-50">
+        <span class="bg-amber-500 text-slate-950 font-extrabold px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-wider shrink-0 flex items-center gap-1.5 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span> LIVE K3
+        </span>
+        <div class="overflow-hidden relative flex-1">
+            <div class="animate-marquee whitespace-nowrap flex items-center gap-8 text-slate-200 font-medium" id="live-ticker-content">
+                <span>⚠️ <strong>Cuaca Ekstrem:</strong> Waspada lantai licin di Area Loading Dock B & Gudang Logistik akibat hujan deras.</span>
+                <span>•</span>
+                <span>🔥 <strong>Izin Kerja Panas (Hot Work):</strong> Pengelasan aktif di Line Produksi 2 (08:00 - 16:00 WIB) — Jaga jarak aman 10 meter.</span>
+                <span>•</span>
+                <span>🏆 <strong>Pencapaian Pabrik:</strong> 418 Hari Tanpa Kecelakaan Kerja (Zero LTI)! Pertahankan budaya lapor Near-Miss.</span>
+                <span>•</span>
+                <span>🦺 <strong>Audit APD Mingguan:</strong> Pastikan penggunaan Earplug di Zona Kompresor & Mesin Stamping (>85 dB).</span>
+                <!-- Duplicate for seamless loop -->
+                <span>⚠️ <strong>Cuaca Ekstrem:</strong> Waspada lantai licin di Area Loading Dock B & Gudang Logistik akibat hujan deras.</span>
+                <span>•</span>
+                <span>🔥 <strong>Izin Kerja Panas (Hot Work):</strong> Pengelasan aktif di Line Produksi 2 (08:00 - 16:00 WIB) — Jaga jarak aman 10 meter.</span>
+                <span>•</span>
+                <span>🏆 <strong>Pencapaian Pabrik:</strong> 418 Hari Tanpa Kecelakaan Kerja (Zero LTI)! Pertahankan budaya lapor Near-Miss.</span>
+                <span>•</span>
+                <span>🦺 <strong>Audit APD Mingguan:</strong> Pastikan penggunaan Earplug di Zona Kompresor & Mesin Stamping (>85 dB).</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN HEADER / NAVBAR ==================== -->
+    <header class="bg-slate-900 text-white shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-900/50 border border-emerald-400/30">
+                    <i class="fa-solid fa-shield-halved text-white text-xl"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">SafeTalk<span class="text-emerald-400">360</span></h1>
+                        <span class="hidden sm:inline-block bg-slate-800 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full">SMART K3 HUB</span>
+                    </div>
+                    <p class="text-xs text-slate-400">PT Nusantara Manufaktur Sentosa • Plant Cikarang</p>
+                </div>
+            </div>
+
+            <!-- Right Action Controls: Points, Quick Tools & Emergency SOS -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Safety Points Pill -->
+                <div class="bg-slate-800/90 border border-slate-700 rounded-2xl px-3 py-1.5 flex items-center gap-2" title="Poin Partisipasi K3 Anda">
+                    <div class="w-7 h-7 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                        <i class="fa-solid fa-medal text-sm"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <p class="text-[10px] text-slate-400 uppercase font-semibold">Safety Poin</p>
+                        <p class="text-sm font-extrabold text-amber-400"><span id="user-points">340</span> <span class="text-[11px] font-normal text-slate-300">pts</span></p>
+                    </div>
+                </div>
+
+                <!-- Quick Lookup Permit/MSDS -->
+                <button onclick="openModal('modal-msds')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2 rounded-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 transition active:scale-95">
+                    <i class="fa-solid fa-flask-vial text-sky-400"></i>
+                    <span class="hidden md:inline">MSDS & Izin Kerja</span>
+                </button>
+
+                <!-- EMERGENCY SOS BUTTON -->
+                <button onclick="openModal('modal-sos')" class="bg-red-600 hover:bg-red-500 text-white px-3.5 sm:px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-lg shadow-red-900/50 border border-red-400/50 transition transform hover:scale-105 active:scale-95">
+                    <i class="fa-solid fa-triangle-exclamation animate-bounce"></i>
+                    <span>SOS DARURAT</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Desktop & Tablet Navigation Tabs -->
+        <nav class="bg-slate-900/95 border-t border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2" id="desktop-nav">
+                <button onclick="switchTab('beranda')" data-tab="beranda" class="nav-btn active-tab px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition">
+                    <i class="fa-solid fa-house-signal"></i> Beranda & Info K3
+                    <span id="badge-unread-news" class="bg-amber-500 text-slate-950 text-[11px] font-extrabold px-1.5 py-0.2 rounded-full">2</span>
+                </button>
+                <button onclick="switchTab('lapor')" data-tab="lapor" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-bullhorn text-orange-400"></i> Lapor Bahaya / Near-Miss
+                </button>
+                <button onclick="switchTab('pantau')" data-tab="pantau" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-list-check text-sky-400"></i> Pantau Status & CAPA
+                    <span id="badge-open-reports" class="bg-slate-700 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">5</span>
+                </button>
+                <button onclick="switchTab('inspeksi')" data-tab="inspeksi" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-clipboard-check text-emerald-400"></i> Checklist Inspeksi
+                </button>
+                <button onclick="switchTab('briefing')" data-tab="briefing" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-headset text-purple-400"></i> Safety Briefing Hub
+                </button>
+                <button onclick="switchTab('suara')" data-tab="suara" class="nav-btn px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 whitespace-nowrap transition text-slate-300 hover:bg-slate-800 hover:text-white">
+                    <i class="fa-solid fa-comments text-amber-400"></i> Suara Pekerja (Kritik & Saran)
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+
+        <!-- ==================== TAB 1: BERANDA & PENGUMUMAN K3 ==================== -->
+        <section id="tab-beranda" class="tab-section space-y-6">
+            
+            <!-- Top KPI & Safety Streak Hero Banner -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Zero Accident Counter Card -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-emerald-700 via-emerald-800 to-slate-900 rounded-3xl p-6 text-white shadow-xl relative overflow-hidden border border-emerald-500/30 flex flex-col justify-between">
+                    <div class="absolute -right-8 -bottom-8 opacity-10 text-9xl">
+                        <i class="fa-solid fa-shield-heart"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="bg-emerald-500/20 border border-emerald-300/30 text-emerald-200 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                                <i class="fa-solid fa-award mr-1"></i> Rekor Keselamatan Kerja
+                            </span>
+                            <span class="text-xs text-emerald-200 font-medium">Target: 500 Hari</span>
+                        </div>
+                        <div class="flex items-baseline gap-3 my-2">
+                            <span class="text-5xl sm:text-6xl font-black tracking-tight text-white">418</span>
+                            <span class="text-lg sm:text-xl font-bold text-emerald-200">Hari Zero LTI</span>
+                        </div>
+                        <p class="text-sm text-emerald-100/90 leading-relaxed">
+                            Tanpa kecelakaan kerja hilang hari kerja (Lost Time Injury). Terima kasih atas kepedulian seluruh tim!
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-emerald-600/40 flex items-center justify-between text-xs">
+                        <span>Progress Menuju Milestone 500 Hari</span>
+                        <span class="font-bold">83.6%</span>
+                    </div>
+                    <div class="w-full bg-slate-900/60 h-2.5 rounded-full mt-1.5 overflow-hidden">
+                        <div class="bg-amber-400 h-full rounded-full" style="width: 83.6%"></div>
+                    </div>
+                </div>
+
+                <!-- Quick Stats & One-Tap Actions -->
+                <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-2 gap-4">
+                    <!-- Stat 1 -->
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 uppercase">Temuan Bulan Ini</p>
+                                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1" id="stat-total-reports">24</h3>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between text-xs">
+                            <span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-check"></i> 19 Selesai (79%)</span>
+                            <button onclick="switchTab('pantau')" class="text-slate-600 hover:text-slate-900 font-semibold underline">Lihat Semua →</button>
+                        </div>
+                    </div>
+
+                    <!-- Stat 2 -->
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p class="text-xs font-semibold text-slate-500 uppercase">Skor Inspeksi Area</p>
+                                <h3 class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">92.5%</h3>
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center justify-between text-xs">
+                            <span class="text-slate-500">Status: <strong class="text-emerald-700">Sangat Baik</strong></span>
+                            <button onclick="switchTab('inspeksi')" class="text-emerald-700 hover:text-emerald-900 font-semibold underline">Mulai Cek →</button>
+                        </div>
+                    </div>
+
+                    <!-- Quick CTA Card -->
+                    <div class="col-span-2 bg-slate-900 text-white rounded-3xl p-5 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Aksi Cepat Lapangan</span>
+                            <h4 class="text-base sm:text-lg font-bold mt-0.5">Melihat kondisi tidak aman atau hampir celaka?</h4>
+                            <p class="text-xs text-slate-400 mt-0.5">Laporkan dalam 30 detik & dapatkan +25 Safety Poin!</p>
+                        </div>
+                        <button onclick="switchTab('lapor')" class="w-full sm:w-auto shrink-0 bg-orange-600 hover:bg-orange-500 text-white font-bold px-5 py-3 rounded-2xl text-sm shadow-lg shadow-orange-950/50 transition flex items-center justify-center gap-2 active:scale-95">
+                            <i class="fa-solid fa-camera"></i> Buat Laporan Cepat
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-Column Layout: Pengumuman K3 (Read-Receipt) & Top Safety Champions -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Pengumuman K3 Wajib Dibaca -->
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-bullhorn text-amber-500"></i> Papan Pengumuman & Buletin K3
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-500">Klik tombol konfirmasi untuk membuktikan Anda telah membaca & memahami instruksi K3.</p>
+                        </div>
+                        <span class="text-xs font-semibold bg-white border border-slate-200 px-3 py-1.5 rounded-xl text-slate-600" id="ack-progress-text">
+                            1 dari 3 Terkonfirmasi
+                        </span>
+                    </div>
+
+                    <div id="announcements-list" class="space-y-4">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+                </div>
+
+                <!-- Right Sidebar: Safety Champions & Shift Weather/Risk Alert -->
+                <div class="lg:col-span-4 space-y-5">
+                    <!-- Shift Risk Weather / Work Permit Radar -->
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-radar text-red-500"></i> Radar Bahaya Shift Ini
+                            </h3>
+                            <span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">Shift 1 (Pagi)</span>
+                        </div>
+                        <div class="space-y-3 text-xs">
+                            <div class="p-3 rounded-2xl bg-red-50 border border-red-100 flex items-start gap-3">
+                                <i class="fa-solid fa-fire-flame-curved text-red-600 text-base mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-red-900">Hot Work Permit #HW-209</p>
+                                    <p class="text-red-700 mt-0.5">Area Line Produksi 2 — Aktivitas gerinda & las. Wajib Fire Watcher siaga.</p>
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-amber-50 border border-amber-100 flex items-start gap-3">
+                                <i class="fa-solid fa-cloud-showers-heavy text-amber-600 text-base mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-amber-900">Potensi Hujan & Angin Kencang</p>
+                                    <p class="text-amber-800 mt-0.5">Area Loading Dock B — Kurangi kecepatan forklift maks 10 km/jam.</p>
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-sky-50 border border-sky-100 flex items-start gap-3">
+                                <i class="fa-solid fa-forklift text-sky-600 text-base mt-0.5"></i>
+                                <div>
+                                    <p class="font-bold text-sky-900">Bongkar Muat Kontainer</p>
+                                    <p class="text-sky-800 mt-0.5">Gudang Bahan Baku — Pejalan kaki wajib gunakan jalur hijau (Pedestrian Walkway).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard Safety Champions -->
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-trophy text-amber-500"></i> Duta K3 Bulan Ini
+                            </h3>
+                            <span class="text-xs text-slate-400">Top Pelapor Aktif</span>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-2.5 rounded-2xl bg-amber-50/70 border border-amber-200/60">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-full bg-amber-500 text-white font-extrabold text-xs flex items-center justify-center">1</span>
+                                    <div>
+                                        <p class="text-sm font-bold text-slate-900">Budi Santoso</p>
+                                        <p class="text-[11px] text-slate-500">Operator Produksi • 11 Laporan</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-extrabold text-amber-700">680 pts</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-200/60">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-full bg-slate-400 text-white font-extrabold text-xs flex items-center justify-center">2</span>
+                                    <div>
+                                        <p class="text-sm font-bold text-slate-900">Siti Rahmawati</p>
+                                        <p class="text-[11px] text-slate-500">QC & Lab • 9 Laporan</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-extrabold text-slate-700">540 pts</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-2xl bg-orange-50/50 border border-orange-200/50">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-7 h-7 rounded-full bg-orange-400 text-white font-extrabold text-xs flex items-center justify-center">3</span>
+                                    <div>
+                                        <p class="text-sm font-bold text-slate-900">Anda (Rizky Pratama)</p>
+                                        <p class="text-[11px] text-slate-500">Maintenance • Aktif</p>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-extrabold text-orange-700"><span id="leaderboard-user-pts">340</span> pts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: PELAPORAN CEPAT K3 ==================== -->
+        <section id="tab-lapor" class="tab-section hidden">
+            <div class="max-w-3xl mx-auto">
+                <div class="bg-white rounded-3xl shadow-md border border-slate-200/90 overflow-hidden">
+                    <!-- Form Header -->
+                    <div class="bg-slate-900 text-white p-6 sm:p-7">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-orange-500/20 border border-orange-400/40 text-orange-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl sm:text-2xl font-extrabold">Pelaporan Cepat K3 (Hazard & Incident)</h2>
+                                <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Laporkan potensi bahaya, perilaku tidak aman, near-miss, atau kecelakaan kerja secara real-time.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="quick-report-form" class="p-6 sm:p-7 space-y-6">
+                        <!-- Step 1: Kategori Laporan -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-2.5">1. Pilih Kategori Laporan <span class="text-red-500">*</span></label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="reportType" value="Potensi Bahaya (Hazard)" class="peer sr-only" checked>
+                                    <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/70 transition text-center">
+                                        <i class="fa-solid fa-bolt text-2xl text-amber-500 mb-1.5"></i>
+                                        <p class="font-bold text-sm text-slate-900">Potensi Bahaya</p>
+                                        <p class="text-[11px] text-slate-500 mt-0.5">Unsafe Condition / Act</p>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="reportType" value="Near-Miss (Hampir Celaka)" class="peer sr-only">
+                                    <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-orange-500 peer-checked:bg-orange-50/70 transition text-center">
+                                        <i class="fa-solid fa-person-falling-burst text-2xl text-orange-500 mb-1.5"></i>
+                                        <p class="font-bold text-sm text-slate-900">Near-Miss</p>
+                                        <p class="text-[11px] text-slate-500 mt-0.5">Hampir celaka, tanpa cedera</p>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="reportType" value="Kecelakaan Kerja (Incident)" class="peer sr-only">
+                                    <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-red-600 peer-checked:bg-red-50/70 transition text-center">
+                                        <i class="fa-solid fa-kit-medical text-2xl text-red-600 mb-1.5"></i>
+                                        <p class="font-bold text-sm text-slate-900">Kecelakaan Kerja</p>
+                                        <p class="text-[11px] text-slate-500 mt-0.5">P3K / Medis / Kerusakan Aset</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Lokasi & Tingkat Risiko -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="report-location" class="block text-sm font-bold text-slate-800 mb-1.5">2. Lokasi Kejadian / Area <span class="text-red-500">*</span></label>
+                                <select id="report-location" required class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-800 focus:border-emerald-600 focus:bg-white focus:outline-none">
+                                    <option value="Line Produksi 1 (Assembly)">Line Produksi 1 (Assembly)</option>
+                                    <option value="Line Produksi 2 (Welding & Stamping)">Line Produksi 2 (Welding & Stamping)</option>
+                                    <option value="Gudang Bahan Baku & Logistik">Gudang Bahan Baku & Logistik</option>
+                                    <option value="Area Loading Dock B">Area Loading Dock B</option>
+                                    <option value="Ruang Kompresor & Genset">Ruang Kompresor & Genset</option>
+                                    <option value="Laboratorium QC & Kimia">Laboratorium QC & Kimia</option>
+                                    <option value="Area Parkir & Kantin">Area Parkir & Kantin</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-bold text-slate-800 mb-1.5">3. Tingkat Keparahan / Risiko <span class="text-red-500">*</span></label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="severity" value="Rendah" class="peer sr-only">
+                                        <div class="py-3 px-2 rounded-2xl border border-slate-300 text-center text-xs font-bold text-slate-600 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">
+                                            Rendah
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="severity" value="Sedang" class="peer sr-only" checked>
+                                        <div class="py-3 px-2 rounded-2xl border border-slate-300 text-center text-xs font-bold text-slate-600 peer-checked:bg-amber-500 peer-checked:text-slate-950 peer-checked:border-amber-500 transition">
+                                            Sedang
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="severity" value="Tinggi" class="peer sr-only">
+                                        <div class="py-3 px-2 rounded-2xl border border-slate-300 text-center text-xs font-bold text-slate-600 peer-checked:bg-red-600 peer-checked:text-white peer-checked:border-red-600 transition">
+                                            Tinggi / Kritis
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Judul & Deskripsi -->
+                        <div>
+                            <label for="report-title" class="block text-sm font-bold text-slate-800 mb-1.5">4. Judul Singkat Temuan <span class="text-red-500">*</span></label>
+                            <input type="text" id="report-title" required placeholder="Contoh: Kabel mesin gerinda terkelupas dekat genangan air" class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label for="report-desc" class="block text-sm font-bold text-slate-800 mb-1.5">5. Kronologi / Detail & Tindakan Sementara</label>
+                            <textarea id="report-desc" rows="3" required placeholder="Jelaskan apa yang terjadi, potensi dampaknya, dan apakah sudah dipasang tanda peringatan sementara..." class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"></textarea>
+                        </div>
+
+                        <!-- Step 4: Upload Foto Bukti dengan Preview -->
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-1.5">6. Foto Bukti Lapangan (Opsional)</label>
+                            <div class="border-2 border-dashed border-slate-300 rounded-2xl p-4 text-center bg-slate-50 hover:bg-slate-100/80 transition relative">
+                                <input type="file" id="report-photo-input" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" onchange="previewReportImage(event)">
+                                <div id="photo-upload-placeholder" class="py-2">
+                                    <i class="fa-solid fa-camera-retro text-2xl text-slate-400 mb-1"></i>
+                                    <p class="text-xs sm:text-sm font-semibold text-slate-700">Klik untuk ambil foto atau pilih gambar dari galeri</p>
+                                    <p class="text-[11px] text-slate-400 mt-0.5">Mendukung JPG, PNG (Otomatis dikompresi)</p>
+                                </div>
+                                <div id="photo-preview-container" class="hidden flex flex-col items-center">
+                                    <img id="photo-preview-img" src="" alt="Preview Bukti" class="max-h-44 rounded-xl shadow-sm object-cover border border-slate-200">
+                                    <button type="button" onclick="clearReportPhoto(event)" class="mt-2 text-xs font-bold text-red-600 hover:underline z-10 relative">
+                                        <i class="fa-solid fa-trash"></i> Hapus Foto
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Opsi Anonim (No-Blame Culture) -->
+                        <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 flex items-center justify-between gap-4">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-user-secret text-emerald-700 text-xl mt-0.5"></i>
+                                <div>
+                                    <p class="text-sm font-bold text-emerald-950">Kirim Sebagai Pelapor Anonim (No-Blame Culture)</p>
+                                    <p class="text-xs text-emerald-800">Identitas Anda akan disembunyikan dari publik & supervisor untuk kenyamanan pelaporan.</p>
+                                </div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <input type="checkbox" id="report-anonymous" class="sr-only peer">
+                                <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                            </label>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-2 flex flex-col sm:flex-row items-center justify-end gap-3">
+                            <button type="submit" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-7 py-3.5 rounded-2xl text-sm shadow-lg shadow-emerald-900/20 transition flex items-center justify-center gap-2 active:scale-95">
+                                <i class="fa-solid fa-paper-plane"></i> Kirim Laporan K3 (+25 Poin)
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: PANTAU STATUS & TINDAK LANJUT (CAPA) ==================== -->
+        <section id="tab-pantau" class="tab-section hidden space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 rounded-3xl shadow-sm border border-slate-200/80">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-sky-600"></i> Pelacakan Status Laporan & CAPA
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Transparansi progres tindak lanjut temuan bahaya, near-miss, dan kecelakaan secara real-time.</p>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2" id="status-filter-bar">
+                    <button onclick="filterReports('ALL')" data-filter="ALL" class="filter-pill bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition">Semua</button>
+                    <button onclick="filterReports('Open')" data-filter="Open" class="filter-pill bg-slate-100 text-slate-700 hover:bg-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition">🔴 Open</button>
+                    <button onclick="filterReports('Investigasi')" data-filter="Investigasi" class="filter-pill bg-slate-100 text-slate-700 hover:bg-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition">🟡 Investigasi</button>
+                    <button onclick="filterReports('Perbaikan')" data-filter="Perbaikan" class="filter-pill bg-slate-100 text-slate-700 hover:bg-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition">🔵 Perbaikan (CAPA)</button>
+                    <button onclick="filterReports('Selesai')" data-filter="Selesai" class="filter-pill bg-slate-100 text-slate-700 hover:bg-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold transition">🟢 Selesai</button>
+                </div>
+            </div>
+
+            <!-- Reports Grid -->
+            <div id="reports-tracker-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Rendered dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: CHECKLIST INSPEKSI K3 DIGITAL ==================== -->
+        <section id="tab-inspeksi" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div>
+                        <span class="bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-2.5 py-1 rounded-full uppercase">Inspeksi Rutin Harian / Mingguan</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">Checklist Inspeksi K3 Digital</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Pilih kategori peralatan/area, periksa setiap item, dan otomatis konversi item "Tidak Sesuai" menjadi laporan temuan.</p>
+                    </div>
+
+                    <!-- Category Selector & Score Box -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <select id="inspection-category" onchange="renderInspectionChecklist()" class="rounded-2xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm font-bold text-slate-800 focus:border-emerald-600 focus:outline-none">
+                            <option value="apar">🧯 Proteksi Kebakaran (APAR & Hydrant)</option>
+                            <option value="apd">🦺 Kepatuhan APD & Zona Bising</option>
+                            <option value="listrik">⚡ Kelistrikan, Panel & LOTO</option>
+                            <option value="housekeeping">🧹 5R / Housekeeping & Jalur Evakuasi</option>
+                        </select>
+
+                        <div class="bg-slate-900 text-white px-4 py-2 rounded-2xl flex items-center gap-3">
+                            <div>
+                                <p class="text-[10px] text-slate-400 uppercase font-bold">Skor Kepatuhan</p>
+                                <p class="text-lg font-extrabold text-emerald-400" id="inspection-score">100%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checklist Items List -->
+                <div id="inspection-items-container" class="divide-y divide-slate-100 my-4">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+
+                <!-- Footer Action -->
+                <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-xs text-slate-500" id="inspection-summary-note">
+                        Semua item pemeriksaan dalam kondisi sesuai standar K3.
+                    </p>
+                    <button onclick="submitInspectionResult()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-2xl text-sm shadow-md transition flex items-center justify-center gap-2 active:scale-95">
+                        <i class="fa-solid fa-file-signature"></i> Simpan Hasil Inspeksi & Sinkronkan Temuan
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: SAFETY BRIEFING & TOOLBOX TALK HUB ==================== -->
+        <section id="tab-briefing" class="tab-section hidden space-y-6">
+            <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl p-6 sm:p-7 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <span class="bg-purple-500/20 border border-purple-400/30 text-purple-300 text-xs font-bold px-3 py-1 rounded-full">P5M & Toolbox Talk Digital</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Safety Briefing & Micro-Learning Hub</h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">Akses materi P5M (Pembicaraan 5 Menit) kapan saja. Putar panduan audio saat briefing pagi atau selesaikan bacaan mandiri untuk absensi digital.</p>
+                </div>
+                <div class="bg-slate-950/60 border border-slate-700 rounded-2xl px-4 py-3 text-center shrink-0">
+                    <p class="text-[11px] text-slate-400 uppercase font-bold">Kehadiran P5M Minggu Ini</p>
+                    <p class="text-xl font-extrabold text-emerald-400 mt-0.5"><span id="briefing-attended-count">1</span> / 3 Modul</p>
+                </div>
+            </div>
+
+            <div id="briefing-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Rendered dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 6: SUARA PEKERJA / KRITIK & SARAN K3 ==================== -->
+        <section id="tab-suara" class="tab-section hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Form Kirim Aspirasi / Kritik & Saran -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 sticky top-20">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-lg font-extrabold text-slate-900">Kotak Suara & Ide Inovasi K3</h2>
+                                <p class="text-xs text-slate-500">Sampaikan kritik konstruktif, keluhan kenyamanan APD, atau usulan perbaikan.</p>
+                            </div>
+                        </div>
+
+                        <form id="feedback-form" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Topik Masukan</label>
+                                <select id="feedback-topic" class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-medium focus:border-emerald-600 focus:outline-none">
+                                    <option value="Kenyamanan & Kualitas APD">🦺 Kenyamanan & Kualitas APD</option>
+                                    <option value="Ergonomi & Fasilitas Kerja">🪑 Ergonomi & Fasilitas Kerja</option>
+                                    <option value="Prosedur & Komunikasi K3">📢 Prosedur & Komunikasi K3</option>
+                                    <option value="Ide Inovasi Keselamatan">💡 Ide Inovasi Keselamatan</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1.5">Pesan / Kritik / Usulan Anda</label>
+                                <textarea id="feedback-message" rows="4" required placeholder="Contoh: Helm proyek tipe lama terasa panas saat shift siang, mohon dipertimbangkan tipe berventilasi..." class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm focus:border-emerald-600 focus:outline-none"></textarea>
+                            </div>
+
+                            <div class="flex items-center justify-between text-xs bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                                <span class="font-semibold text-slate-700"><i class="fa-solid fa-mask text-slate-500 mr-1"></i> Kirim sebagai Anonim</span>
+                                <input type="checkbox" id="feedback-anon" checked class="w-4 h-4 accent-emerald-600 rounded">
+                            </div>
+
+                            <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-2xl text-sm transition flex items-center justify-center gap-2 active:scale-95">
+                                <i class="fa-solid fa-paper-plane"></i> Kirim Aspirasi (+15 Poin)
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right: Wall of Worker Voices (Upvote & HSE Official Replies) -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-extrabold text-slate-900">Aspirasi Pekerja & Tanggapan Tim HSE</h3>
+                        <span class="text-xs text-slate-500">Klik 👍 untuk mendukung usulan</span>
+                    </div>
+                    <div id="feedback-list" class="space-y-4">
+                        <!-- Rendered dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION BAR ==================== -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-slate-900 text-slate-300 border-t border-slate-800 z-40 px-1 py-1.5 grid grid-cols-6 gap-0.5 text-[10px] font-semibold">
+        <button onclick="switchTab('beranda')" data-tab="beranda" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-emerald-400">
+            <i class="fa-solid fa-house-signal text-base mb-0.5"></i>
+            <span>Beranda</span>
+        </button>
+        <button onclick="switchTab('lapor')" data-tab="lapor" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl">
+            <i class="fa-solid fa-bullhorn text-base mb-0.5"></i>
+            <span>Lapor</span>
+        </button>
+        <button onclick="switchTab('pantau')" data-tab="pantau" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl">
+            <i class="fa-solid fa-list-check text-base mb-0.5"></i>
+            <span>Pantau</span>
+        </button>
+        <button onclick="switchTab('inspeksi')" data-tab="inspeksi" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl">
+            <i class="fa-solid fa-clipboard-check text-base mb-0.5"></i>
+            <span>Ceklis</span>
+        </button>
+        <button onclick="switchTab('briefing')" data-tab="briefing" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl">
+            <i class="fa-solid fa-headset text-base mb-0.5"></i>
+            <span>Briefing</span>
+        </button>
+        <button onclick="switchTab('suara')" data-tab="suara" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl">
+            <i class="fa-solid fa-comments text-base mb-0.5"></i>
+            <span>Suara</span>
+        </button>
+    </nav>
+
+    <!-- ==================== MODAL 1: EMERGENCY SOS ==================== -->
+    <div id="modal-sos" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-red-200 animate-fade-in">
+            <div class="bg-red-600 text-white p-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-truck-medical text-2xl"></i>
+                    <div>
+                        <h3 class="font-extrabold text-lg">PANGGILAN DARURAT K3 (SOS)</h3>
+                        <p class="text-xs text-red-100">Gunakan hanya untuk kondisi darurat nyata!</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-sos')" class="w-8 h-8 rounded-full bg-red-700 hover:bg-red-800 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-3">
+                <p class="text-xs text-slate-600">Pilih jenis keadaan darurat untuk memicu alarm lokasi & menghubungi Tim Tanggap Darurat (ERT) secara instan:</p>
+                
+                <button onclick="triggerEmergency('Kebakaran / Ledakan')" class="w-full p-3.5 rounded-2xl bg-red-50 hover:bg-red-100 border border-red-200 flex items-center justify-between text-left transition">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-red-600 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-fire"></i></span>
+                        <div>
+                            <p class="font-extrabold text-red-950 text-sm">Kebakaran / Asap Tebal</p>
+                            <p class="text-xs text-red-700">Hubungi Tim Pemadam & Evakuasi</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-red-400"></i>
+                </button>
+
+                <button onclick="triggerEmergency('Kecelakaan Medis / Pingsan')" class="w-full p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 flex items-center justify-between text-left transition">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-heart-pulse"></i></span>
+                        <div>
+                            <p class="font-extrabold text-amber-950 text-sm">Darurat Medis / Cedera Berat</p>
+                            <p class="text-xs text-amber-800">Panggil Klinik & Tim P3K + Ambulans</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-amber-400"></i>
+                </button>
+
+                <button onclick="triggerEmergency('Tumpahan Bahan Kimia (B3)')" class="w-full p-3.5 rounded-2xl bg-purple-50 hover:bg-purple-100 border border-purple-200 flex items-center justify-between text-left transition">
+                    <div class="flex items-center gap-3">
+                        <span class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center text-lg"><i class="fa-solid fa-biohazard"></i></span>
+                        <div>
+                            <p class="font-extrabold text-purple-950 text-sm">Tumpahan Bahan Kimia / Gas Bocor</p>
+                            <p class="text-xs text-purple-800">Aktifkan Tim Hazmat & Spill Kit</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-purple-400"></i>
+                </button>
+
+                <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                    <span>Ext. Pos Komando K3: <strong class="text-slate-900">911 / 0811-8899-K3</strong></span>
+                    <span>Titik Kumpul: <strong class="text-emerald-700">Zona A (Utara)</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: MSDS & PERMIT LOOKUP ==================== -->
+    <div id="modal-msds" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="bg-slate-900 text-white p-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-flask-vial text-sky-400 text-xl"></i>
+                    <div>
+                        <h3 class="font-extrabold text-base">Pencarian Cepat MSDS & Izin Kerja</h3>
+                        <p class="text-xs text-slate-400">Panduan keselamatan bahan kimia (B3) & PTW aktif</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-msds')" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <input type="text" id="msds-search-input" onkeyup="filterMsds()" placeholder="Cari bahan kimia (misal: Thinner, Asam Sulfat, Oli)..." class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm focus:border-sky-500 focus:outline-none">
+                <div id="msds-list" class="space-y-2.5 max-h-64 overflow-y-auto">
+                    <div class="msds-item p-3 rounded-2xl border border-slate-200 bg-slate-50">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-sm text-slate-900">Thinner A Special (Solvent)</span>
+                            <span class="bg-red-100 text-red-700 text-[10px] font-extrabold px-2 py-0.5 rounded-full">MUDAH TERBAKAR</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1"><strong>APD Wajib:</strong> Respirator Cartridge Organik, Sarung Tangan Nitrile, Kacamata Google.</p>
+                        <p class="text-xs text-slate-500 mt-0.5"><strong>P3K:</strong> Bilas air mengalir 15 menit jika terkena mata. Jauhkan dari percikan api.</p>
+                    </div>
+                    <div class="msds-item p-3 rounded-2xl border border-slate-200 bg-slate-50">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-sm text-slate-900">Asam Sulfat (H2SO4) - Baterai Forklift</span>
+                            <span class="bg-amber-100 text-amber-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">KOROSIF</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1"><strong>APD Wajib:</strong> Face Shield, Apron Tahan Asam, Sarung Tangan Neoprene.</p>
+                        <p class="text-xs text-slate-500 mt-0.5"><strong>P3K:</strong> Gunakan Emergency Eye Wash / Safety Shower terdekat segera.</p>
+                    </div>
+                    <div class="msds-item p-3 rounded-2xl border border-slate-200 bg-slate-50">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-sm text-slate-900">Gas Argon / CO2 (Tabung Las)</span>
+                            <span class="bg-sky-100 text-sky-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">GAS BERTEKANAN</span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1"><strong>Penyimpanan:</strong> Wajib dirantai tegak lurus dengan tutup katup terpasang.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: DETAIL REPORT & UPDATE STATUS ==================== -->
+    <div id="modal-report-detail" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200" id="report-detail-content">
+            <!-- Populated dynamically -->
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-notification" class="fixed bottom-20 md:bottom-6 right-4 left-4 md:left-auto md:w-96 bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 z-50 pointer-events-none">
+        <div id="toast-icon" class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-circle-check text-lg"></i>
+        </div>
+        <div class="text-xs sm:text-sm">
+            <p id="toast-title" class="font-bold text-white">Berhasil!</p>
+            <p id="toast-msg" class="text-slate-300 text-xs mt-0.5">Data telah diperbarui.</p>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. STATE & MOCK DATA ---
+        let userPoints = 340;
+        let currentFilter = 'ALL';
+        let uploadedPhotoDataUrl = null;
+        let speakingBriefingId = null;
+
+        // Data Pengumuman K3
+        let announcements = [
+            {
+                id: 'ANN-01',
+                category: 'PROSEDUR BARU',
+                priority: 'URGENT',
+                title: 'Pembaruan Wajib Penggunaan LOTO (Lock Out Tag Out) Saat Perbaikan Mesin',
+                date: 'Hari ini, 07:30 WIB',
+                author: 'Kepala Departemen HSE',
+                summary: 'Mulai shift pagi ini, setiap teknisi maupun operator yang membersihkan atau memperbaiki mesin bergerak WAJIB memasang gembok pribadi (Personal Padlock) dan kartu LOTO sebelum membuka guard mesin.',
+                acknowledged: false,
+                ackCount: 142
+            },
+            {
+                id: 'ANN-02',
+                category: 'SAFETY ALERT',
+                priority: 'HIGH',
+                title: 'Pembelajaran Kecelakaan (Lesson Learned): Jari Terjepit Roller Conveyor',
+                date: 'Kemarin, 15:10 WIB',
+                author: 'Komite P2K3',
+                summary: 'Terjadi insiden minor di plant mitra akibat menarik plastik kemasan saat conveyor masih berjalan. Dilarang keras menjangkau area nip-point tanpa menekan tombol Emergency Stop.',
+                acknowledged: false,
+                ackCount: 198
+            },
+            {
+                id: 'ANN-03',
+                category: 'PROGRAM SEHAT',
+                priority: 'INFO',
+                title: 'Jadwal Medical Check-Up (MCU) Tahunan & Pemeriksaan Audiometri',
+                date: '2 Des 2026',
+                author: 'Klinik Perusahaan & HSE',
+                summary: 'Pelaksanaan MCU dilaksanakan bertahap mulai Senin depan di Aula Utama. Karyawan area bising (>85 dB) diprioritaskan pada gelombang pertama.',
+                acknowledged: true,
+                ackCount: 265
+            }
+        ];
+
+        // Data Laporan Bahaya / Near-Miss / Kecelakaan
+        let reports = [
+            {
+                id: 'K3-2026-089',
+                type: 'Potensi Bahaya (Hazard)',
+                severity: 'Tinggi',
+                location: 'Line Produksi 2 (Welding & Stamping)',
+                title: 'Kabel power mesin las terkelupas & menyentuh rangka besi',
+                desc: 'Ditemukan isolasi kabel utama mesin las #04 sobek sekitar 3 cm. Berpotensi menyebabkan sengatan listrik (electrocution). Mesin sudah dimatikan sementara.',
+                reporter: 'Anonim',
+                time: '25 menit lalu',
+                status: 'Open',
+                pic: 'Tim Maintenance Elektrik',
+                capaNote: 'Menunggu penggantian kabel standar heavy-duty oleh tim elektrik.'
+            },
+            {
+                id: 'K3-2026-088',
+                type: 'Near-Miss (Hampir Celaka)',
+                severity: 'Sedang',
+                location: 'Area Loading Dock B',
+                title: 'Pallet kayu hampir jatuh dari rak susun tingkat 3 saat manuver forklift',
+                desc: 'Ikatan stretch-film pada tumpukan karton kurang kencang sehingga miring saat diturunkan. Tidak ada korban maupun kerusakan barang.',
+                reporter: 'Budi Santoso',
+                time: '2 jam lalu',
+                status: 'Investigasi',
+                pic: 'Supervisor Logistik & HSE Officer',
+                capaNote: 'Sedang dilakukan pengecekan standar wrapping & pelatihan ulang operator forklift.'
+            },
+            {
+                id: 'K3-2026-087',
+                type: 'Potensi Bahaya (Hazard)',
+                severity: 'Sedang',
+                location: 'Gudang Bahan Baku & Logistik',
+                title: 'Lampu penerangan jalur pejalan kaki (Pedestrian) berkedip & redup',
+                desc: '2 unit lampu LED di lorong B4 mati sehingga jarak pandang antara forklift dan pejalan kaki berkurang pada shift malam.',
+                reporter: 'Siti Rahmawati',
+                time: 'Kemarin',
+                status: 'Perbaikan',
+                pic: 'Fasilitas & Umum (GA)',
+                capaNote: 'Unit lampu pengganti sudah tersedia, jadwal pemasangan pukul 13:00 WIB hari ini.'
+            },
+            {
+                id: 'K3-2026-086',
+                type: 'Kecelakaan Kerja (Incident)',
+                severity: 'Rendah',
+                location: 'Line Produksi 1 (Assembly)',
+                title: 'Tangan tergores plat metal tajam saat memindahkan scrap (Kasus P3K)',
+                desc: 'Operator mengalami luka gores ringan 1 cm di jari telunjuk karena sarung tangan kain sudah tipis. Telah ditangani di klinik.',
+                reporter: 'Rizky Pratama',
+                time: '2 hari lalu',
+                status: 'Selesai',
+                pic: 'Supervisor Produksi 1',
+                capaNote: 'Seluruh operator di area tersebut telah diganti sarung tangannya ke standar Cut-Resistant Level 5.'
+            },
+            {
+                id: 'K3-2026-085',
+                type: 'Potensi Bahaya (Hazard)',
+                severity: 'Tinggi',
+                location: 'Ruang Kompresor & Genset',
+                title: 'Tekanan manometer tangki angin mendekati batas garis merah',
+                desc: 'Katup pengatur otomatis sempat terlambat membuang tekanan berlebih.',
+                reporter: 'Anonim',
+                time: '3 hari lalu',
+                status: 'Selesai',
+                pic: 'Utility Engineer',
+                capaNote: 'Pressure switch & safety valve telah dikalibrasi ulang dan lulus uji fungsi.'
+            }
+        ];
+
+        // Data Checklist Inspeksi Digital
+        const inspectionData = {
+            apar: [
+                { id: 'ap1', text: 'Segel pin pengaman (safety pin) masih utuh dan tersegel', status: 'pass' },
+                { id: 'ap2', text: 'Jarum tekanan (pressure gauge) berada tepat di area HIJAU', status: 'pass' },
+                { id: 'ap3', text: 'Selang (hose) dan corong (nozzle) tidak retak atau tersumbat', status: 'pass' },
+                { id: 'ap4', text: 'Akses menuju APAR bebas hambatan (tidak terhalang barang/pallet)', status: 'fail' },
+                { id: 'ap5', text: 'Kartu inspeksi bulanan terpasang dan sudah diparaf', status: 'pass' }
+            ],
+            apd: [
+                { id: 'pd1', text: 'Seluruh personel di area produksi mengenakan Safety Shoes standar', status: 'pass' },
+                { id: 'pd2', text: 'Penggunaan Earplug / Earmuff di zona kebisingan >85 dB', status: 'pass' },
+                { id: 'pd3', text: 'Kacamata safety (Safety Glasses) dipakai saat mengoperasikan mesin gerinda/bor', status: 'pass' },
+                { id: 'pd4', text: 'Kondisi APD layak pakai (tidak sobek, retak, atau kadaluarsa)', status: 'pass' }
+            ],
+            listrik: [
+                { id: 'ls1', text: 'Pintu panel listrik tertutup rapat dan terkunci', status: 'pass' },
+                { id: 'ls2', text: 'Terdapat rambu peringatan bahaya tegangan listrik pada panel', status: 'pass' },
+                { id: 'ls3', text: 'Tidak ada kabel ekstensi melintang di lantai tanpa pelindung (cable protector)', status: 'fail' },
+                { id: 'ls4', text: 'Kabel grounding mesin terpasang kuat dan tidak berkarat', status: 'pass' }
+            ],
+            housekeeping: [
+                { id: 'hk1', text: 'Jalur hijau pejalan kaki (Pedestrian Walkway) bersih dari tumpukan material', status: 'pass' },
+                { id: 'hk2', text: 'Tidak ada ceceran oli, pelumas, atau air di lantai kerja', status: 'pass' },
+                { id: 'hk3', text: 'Pintu darurat (Emergency Exit) tidak terkunci dari dalam & lampu exit menyala', status: 'pass' },
+                { id: 'hk4', text: 'Pemisahan sampah B3 (majun terkontaminasi) dan sampah domestik sesuai', status: 'pass' }
+            ]
+        };
+
+        // Data Safety Briefing / Toolbox Talk
+        let briefings = [
+            {
+                id: 'BRF-01',
+                duration: '3 Menit',
+                tag: 'P5M HARI INI',
+                title: 'Waspada Titik Jepit (Pinch Point) & Hand Safety',
+                summary: 'Tangan adalah aset paling berharga saat bekerja. Jangan pernah menempatkan jari di antara dua benda bergerak, gunakan alat bantu (push stick), dan pastikan mesin mati total sebelum membersihkan material macet.',
+                keyPoints: [
+                    'Identifikasi area berputar & titik jepit sebelum mulai kerja.',
+                    'Gunakan sarung tangan sesuai jenis pekerjaan (hindari sarung tangan kain di mesin bor berputar).',
+                    'Terapkan prinsip: Lihat, Pikirkan, Baru Bertindak.'
+                ],
+                attended: true
+            },
+            {
+                id: 'BRF-02',
+                duration: '4 Menit',
+                tag: 'MUSIM HUJAN',
+                title: 'Keselamatan Berkendara Forklift & Permukaan Licin',
+                summary: 'Kelembapan tinggi dan percikan air hujan di area loading dock menurunkan daya cengkeram ban forklift dan sepatu safety. Kurangi kecepatan dan nyalakan lampu rotari serta klakson di setiap persimpangan.',
+                keyPoints: [
+                    'Batas kecepatan maksimal di dalam gudang 10 km/jam, area basah 5 km/jam.',
+                    'Wajib membunyikan klakson 2x saat melewati tikungan buta (blind spot).',
+                    'Segera bersihkan genangan air dengan kain pel dan pasang Wet Floor Sign.'
+                ],
+                attended: false
+            },
+            {
+                id: 'BRF-03',
+                duration: '5 Menit',
+                tag: 'ERGONOMI',
+                title: 'Teknik Mengangkat Beban Manual (Manual Handling) yang Benar',
+                summary: 'Cedera tulang belakang (Low Back Pain) sering terjadi akibat posisi membungkuk saat mengangkat beban berat. Gunakan kekuatan otot kaki, bukan punggung!',
+                keyPoints: [
+                    'Dekatkan beban sedekat mungkin dengan tubuh Anda.',
+                    'Tekuk lutut, jaga punggung tetap lurus, lalu angkat perlahan.',
+                    'Minta bantuan rekan atau gunakan hand-pallet jika beban > 20 kg.'
+                ],
+                attended: false
+            }
+        ];
+
+        // Data Suara Pekerja (Kritik & Saran)
+        let feedbacks = [
+            {
+                id: 'FB-01',
+                topic: '🦺 Kenyamanan & Kualitas APD',
+                author: 'Anonim (Produksi 2)',
+                time: '1 hari lalu',
+                message: 'Kacamata safety yang dibagikan bulan lalu sering berembun (fogging) saat dipakai di area dekat mesin pemanas. Mohon pengadaan berikutnya memilih tipe Anti-Fog agar pandangan lebih jelas dan aman.',
+                votes: 28,
+                voted: false,
+                hseReply: 'Terima kasih atas masukannya! Tim HSE dan Purchasing sedang menguji sampel kacamata safety dengan lapisan Anti-Fog & ventilasi samping. Distribusi bertahap dijadwalkan minggu depan.'
+            },
+            {
+                id: 'FB-02',
+                topic: '🪑 Ergonomi & Fasilitas Kerja',
+                author: 'Dedi Kurniawan',
+                time: '3 hari lalu',
+                message: 'Area stasiun pengepakan akhir berdiri selama 8 jam. Akan sangat membantu mengurangi kelelahan kaki jika disediakan karpet karet anti-lelah (Anti-Fatigue Mat).',
+                votes: 41,
+                voted: true,
+                hseReply: 'Usulan disetujui! Pengadaan 12 lembar Anti-Fatigue Mat sedang diproses untuk dipasang di seluruh meja packing.'
+            },
+            {
+                id: 'FB-03',
+                topic: '💡 Ide Inovasi Keselamatan',
+                author: 'Anonim (Logistik)',
+                time: '5 hari lalu',
+                message: 'Sebaiknya dipasang cermin cembung (Convex Mirror) tambahan di persimpangan lorong C agar operator forklift dan pejalan kaki bisa saling melihat dari jarak jauh.',
+                votes: 19,
+                voted: false,
+                hseReply: 'Sedang dalam survei titik pemasangan oleh tim HSE & GA.'
+            }
+        ];
+
+        // --- 2. NAVIGATION & UI HELPERS ---
+        function switchTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            // Show target section
+            const target = document.getElementById(`tab-${tabName}`);
+            if (target) target.classList.remove('hidden');
+
+            // Update desktop nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.add('bg-emerald-600', 'text-white', 'shadow-md');
+                    btn.classList.remove('text-slate-300', 'hover:bg-slate-800');
+                } else {
+                    btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-md');
+                    btn.classList.add('text-slate-300', 'hover:bg-slate-800');
+                }
+            });
+
+            // Update mobile bottom nav buttons
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.add('text-emerald-400');
+                    btn.classList.remove('text-slate-300');
+                } else {
+                    btn.classList.remove('text-emerald-400');
+                    btn.classList.add('text-slate-300');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function addPoints(pts, reason) {
+            userPoints += pts;
+            document.getElementById('user-points').textContent = userPoints;
+            const lbPts = document.getElementById('leaderboard-user-pts');
+            if (lbPts) lbPts.textContent = userPoints;
+            showToast(`+${pts} Safety Poin!`, reason);
+        }
+
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3800);
+        }
+
+        function openModal(id) {
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // --- 3. RENDER PENGUMUMAN K3 (TAB 1) ---
+        function renderAnnouncements() {
+            const container = document.getElementById('announcements-list');
+            container.innerHTML = '';
+
+            let unreadCount = 0;
+            let confirmedCount = 0;
+
+            announcements.forEach(item => {
+                if (!item.acknowledged) unreadCount++;
+                else confirmedCount++;
+
+                const badgeStyle = item.priority === 'URGENT'
+                    ? 'bg-red-100 text-red-700 border-red-200'
+                    : item.priority === 'HIGH'
+                    ? 'bg-amber-100 text-amber-800 border-amber-200'
+                    : 'bg-sky-100 text-sky-800 border-sky-200';
+
+                const cardBorder = item.acknowledged ? 'border-slate-200/80' : 'border-amber-400 ring-2 ring-amber-400/20';
+
+                container.innerHTML += `
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border ${cardBorder} transition">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${badgeStyle}">${item.category}</span>
+                                <span class="text-xs text-slate-400">• ${item.date}</span>
+                            </div>
+                            <span class="text-xs text-slate-500 font-medium"><i class="fa-solid fa-users text-slate-400 mr-1"></i> ${item.ackCount} pekerja memahami</span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${item.title}</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${item.summary}</p>
+                        <div class="mt-4 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                            <span class="text-xs font-semibold text-slate-500">Diterbitkan oleh: <strong class="text-slate-700">${item.author}</strong></span>
+                            ${item.acknowledged
+                                ? `<span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl">
+                                    <i class="fa-solid fa-circle-check"></i> Sudah Dikonfirmasi
+                                   </span>`
+                                : `<button onclick="acknowledgeAnnouncement('${item.id}')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5 active:scale-95">
+                                    <i class="fa-solid fa-check-double"></i> Konfirmasi Saya Paham (+10 Poin)
+                                   </button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            });
+
+            const badgeEl = document.getElementById('badge-unread-news');
+            if (unreadCount > 0) {
+                badgeEl.textContent = unreadCount;
+                badgeEl.classList.remove('hidden');
+            } else {
+                badgeEl.classList.add('hidden');
+            }
+            document.getElementById('ack-progress-text').textContent = `${confirmedCount} dari ${announcements.length} Terkonfirmasi`;
+        }
+
+        function acknowledgeAnnouncement(id) {
+            const target = announcements.find(a => a.id === id);
+            if (target && !target.acknowledged) {
+                target.acknowledged = true;
+                target.ackCount += 1;
+                renderAnnouncements();
+                addPoints(10, 'Konfirmasi pemahaman buletin K3 berhasil dicatat.');
+            }
+        }
+
+        // --- 4. QUICK REPORT FORM (TAB 2) ---
+        function previewReportImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedPhotoDataUrl = e.target.result;
+                document.getElementById('photo-preview-img').src = uploadedPhotoDataUrl;
+                document.getElementById('photo-upload-placeholder').classList.add('hidden');
+                document.getElementById('photo-preview-container').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearReportPhoto(event) {
+            event.stopPropagation();
+            uploadedPhotoDataUrl = null;
+            document.getElementById('report-photo-input').value = '';
+            document.getElementById('photo-upload-placeholder').classList.remove('hidden');
+            document.getElementById('photo-preview-container').classList.add('hidden');
+        }
+
+        document.getElementById('quick-report-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const type = document.querySelector('input[name="reportType"]:checked').value;
+            const severity = document.querySelector('input[name="severity"]:checked').value;
+            const location = document.getElementById('report-location').value;
+            const title = document.getElementById('report-title').value.trim();
+            const desc = document.getElementById('report-desc').value.trim();
+            const isAnon = document.getElementById('report-anonymous').checked;
+
+            const newId = `K3-2026-0${90 + reports.length}`;
+            const newReport = {
+                id: newId,
+                type: type,
+                severity: severity,
+                location: location,
+                title: title,
+                desc: desc,
+                photo: uploadedPhotoDataUrl,
+                reporter: isAnon ? 'Anonim' : 'Rizky Pratama',
+                time: 'Baru saja',
+                status: 'Open',
+                pic: 'HSE Duty Officer (Menunggu Verifikasi)',
+                capaNote: 'Laporan baru masuk. Tim HSE sedang meninjau lokasi kejadian.'
+            };
+
+            reports.unshift(newReport);
+            document.getElementById('stat-total-reports').textContent = 24 + (reports.length - 5);
+            renderReportsTracker();
+
+            // Reset form
+            this.reset();
+            clearReportPhoto(new Event('click'));
+
+            addPoints(25, `Laporan ${newId} terkirim ke sistem pantau HSE!`);
+            switchTab('pantau');
+        });
+
+        // --- 5. PANTAU STATUS & CAPA (TAB 3) ---
+        function filterReports(statusFilter) {
+            currentFilter = statusFilter;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                if (btn.dataset.filter === statusFilter) {
+                    btn.classList.add('bg-slate-900', 'text-white');
+                    btn.classList.remove('bg-slate-100', 'text-slate-700');
+                } else {
+                    btn.classList.remove('bg-slate-900', 'text-white');
+                    btn.classList.add('bg-slate-100', 'text-slate-700');
+                }
+            });
+            renderReportsTracker();
+        }
+
+        function renderReportsTracker() {
+            const grid = document.getElementById('reports-tracker-grid');
+            grid.innerHTML = '';
+
+            const openCount = reports.filter(r => r.status !== 'Selesai').length;
+            document.getElementById('badge-open-reports').textContent = openCount;
+
+            const filtered = currentFilter === 'ALL'
+                ? reports
+                : reports.filter(r => r.status === currentFilter);
+
+            filtered.forEach(rep => {
+                const statusStyles = {
+                    'Open': 'bg-red-100 text-red-700 border-red-200',
+                    'Investigasi': 'bg-amber-100 text-amber-800 border-amber-200',
+                    'Perbaikan': 'bg-sky-100 text-sky-800 border-sky-200',
+                    'Selesai': 'bg-emerald-100 text-emerald-700 border-emerald-200'
+                };
+
+                const sevDot = rep.severity === 'Tinggi'
+                    ? 'text-red-600'
+                    : rep.severity === 'Sedang'
+                    ? 'text-amber-500'
+                    : 'text-emerald-600';
+
+                grid.innerHTML += `
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/90 flex flex-col justify-between hover:shadow-md transition">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-extrabold text-slate-500">${rep.id}</span>
+                                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${statusStyles[rep.status]}">${rep.status}</span>
+                            </div>
+                            <span class="inline-block text-[11px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-lg mb-2">${rep.type}</span>
+                            <h3 class="font-extrabold text-slate-900 text-base leading-snug">${rep.title}</h3>
+                            <p class="text-xs text-slate-500 mt-2 flex items-center gap-1.5">
+                                <i class="fa-solid fa-location-dot text-slate-400"></i> ${rep.location}
+                            </p>
+                            <p class="text-xs text-slate-600 mt-2.5 line-clamp-2">${rep.desc}</p>
+                        </div>
+
+                        <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+                            <div class="text-[11px] text-slate-500">
+                                <span class="font-bold ${sevDot}">● Risiko ${rep.severity}</span> • ${rep.time}
+                            </div>
+                            <button onclick="openReportDetail('${rep.id}')" class="text-xs font-extrabold text-emerald-700 hover:text-emerald-900 bg-emerald-50 px-3 py-1.5 rounded-xl transition">
+                                Detail & Update →
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function openReportDetail(id) {
+            const rep = reports.find(r => r.id === id);
+            if (!rep) return;
+
+            const content = document.getElementById('report-detail-content');
+            content.innerHTML = `
+                <div class="bg-slate-900 text-white p-5 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-400">${rep.id} • ${rep.type}</span>
+                        <h3 class="font-extrabold text-base mt-0.5">${rep.title}</h3>
+                    </div>
+                    <button onclick="closeModal('modal-report-detail')" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-white">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="p-5 space-y-4 text-sm">
+                    <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 text-xs">
+                        <div>
+                            <p class="text-slate-400">Lokasi Kejadian</p>
+                            <p class="font-bold text-slate-800 mt-0.5">${rep.location}</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-400">Pelapor</p>
+                            <p class="font-bold text-slate-800 mt-0.5">${rep.reporter} (${rep.time})</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-400">Tingkat Risiko</p>
+                            <p class="font-bold text-slate-800 mt-0.5">${rep.severity}</p>
+                        </div>
+                        <div>
+                            <p class="text-slate-400">PIC Tindak Lanjut</p>
+                            <p class="font-bold text-slate-800 mt-0.5">${rep.pic}</p>
+                        </div>
+                    </div>
+
+                    ${rep.photo ? `<img src="${rep.photo}" alt="Bukti Laporan" class="w-full max-h-48 object-cover rounded-2xl border border-slate-200">` : ''}
+
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 uppercase">Kronologi & Deskripsi</p>
+                        <p class="text-slate-700 text-xs sm:text-sm mt-1 leading-relaxed">${rep.desc}</p>
+                    </div>
+
+                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5">
+                        <p class="text-xs font-extrabold text-sky-900"><i class="fa-solid fa-wrench mr-1"></i> Catatan Tindak Lanjut (CAPA):</p>
+                        <p class="text-xs text-sky-800 mt-1">${rep.capaNote}</p>
+                    </div>
+
+                    <!-- Simulasi Update Status oleh HSE / Supervisor -->
+                    <div class="pt-2 border-t border-slate-100">
+                        <label class="block text-xs font-bold text-slate-700 mb-2">Simulasi Update Progres Tindak Lanjut:</label>
+                        <div class="grid grid-cols-4 gap-1.5">
+                            ${['Open', 'Investigasi', 'Perbaikan', 'Selesai'].map(st => `
+                                <button onclick="updateReportStatus('${rep.id}', '${st}')" class="py-2 px-2 rounded-xl text-xs font-bold border transition ${rep.status === st ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">
+                                    ${st}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            openModal('modal-report-detail');
+        }
+
+        function updateReportStatus(id, newStatus) {
+            const rep = reports.find(r => r.id === id);
+            if (rep) {
+                rep.status = newStatus;
+                if (newStatus === 'Selesai') {
+                    rep.capaNote = 'Tindakan korektif & pencegahan telah diverifikasi selesai di lapangan oleh Tim HSE.';
+                }
+                renderReportsTracker();
+                closeModal('modal-report-detail');
+                showToast('Status Diperbarui', `Laporan ${id} kini berstatus "${newStatus}".`);
+            }
+        }
+
+        // --- 6. CHECKLIST INSPEKSI K3 DIGITAL (TAB 4) ---
+        function renderInspectionChecklist() {
+            const cat = document.getElementById('inspection-category').value;
+            const items = inspectionData[cat];
+            const container = document.getElementById('inspection-items-container');
+            container.innerHTML = '';
+
+            let passCount = 0;
+            let failCount = 0;
+
+            items.forEach((item, idx) => {
+                if (item.status === 'pass') passCount++;
+                else failCount++;
+
+                container.innerHTML += `
+                    <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                            <div>
+                                <p class="text-sm font-semibold text-slate-800">${item.text}</p>
+                                ${item.status === 'fail' ? `<span class="inline-block mt-1 text-[11px] font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-md"><i class="fa-solid fa-triangle-exclamation"></i> Akan otomatis dibuatkan tiket temuan bahaya</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                            <button onclick="toggleInspectionItem('${cat}', '${item.id}', 'pass')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${item.status === 'pass' ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50'}">
+                                <i class="fa-solid fa-check"></i> Sesuai
+                            </button>
+                            <button onclick="toggleInspectionItem('${cat}', '${item.id}', 'fail')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${item.status === 'fail' ? 'bg-red-600 text-white border-red-600 shadow-sm' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50'}">
+                                <i class="fa-solid fa-xmark"></i> Temuan
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const score = Math.round((passCount / items.length) * 100);
+            const scoreEl = document.getElementById('inspection-score');
+            scoreEl.textContent = `${score}%`;
+            scoreEl.className = score >= 80 ? 'text-lg font-extrabold text-emerald-400' : 'text-lg font-extrabold text-amber-400';
+
+            document.getElementById('inspection-summary-note').textContent = failCount > 0
+                ? `Ditemukan ${failCount} ketidaksesuaian yang akan otomatis masuk ke menu Pantau Status & CAPA.`
+                : 'Semua item pemeriksaan dalam kondisi sesuai standar K3.';
+        }
+
+        function toggleInspectionItem(cat, itemId, newStatus) {
+            const item = inspectionData[cat].find(i => i.id === itemId);
+            if (item) {
+                item.status = newStatus;
+                renderInspectionChecklist();
+            }
+        }
+
+        function submitInspectionResult() {
+            const catSelect = document.getElementById('inspection-category');
+            const catKey = catSelect.value;
+            const catLabel = catSelect.options[catSelect.selectedIndex].text;
+            const fails = inspectionData[catKey].filter(i => i.status === 'fail');
+
+            fails.forEach((f, idx) => {
+                reports.unshift({
+                    id: `INS-2026-0${95 + reports.length + idx}`,
+                    type: 'Potensi Bahaya (Hazard)',
+                    severity: 'Sedang',
+                    location: 'Area Hasil Inspeksi Rutin',
+                    title: `[Temuan Inspeksi] ${f.text}`,
+                    desc: `Ditemukan ketidaksesuaian saat pelaksanaan Checklist Inspeksi Digital kategori ${catLabel}.`,
+                    reporter: 'Rizky Pratama (Inspektor)',
+                    time: 'Baru saja',
+                    status: 'Open',
+                    pic: 'Supervisor Area Terkait',
+                    capaNote: 'Otomatis dihasilkan dari Checklist Inspeksi K3 Digital.'
+                });
+            });
+
+            renderReportsTracker();
+            if (fails.length > 0) {
+                addPoints(20, `Inspeksi disimpan & ${fails.length} temuan otomatis masuk daftar tindak lanjut!`);
+                switchTab('pantau');
+            } else {
+                addPoints(20, 'Hasil inspeksi 100% sesuai standar berhasil disimpan.');
+            }
+        }
+
+        // --- 7. SAFETY BRIEFING HUB (TAB 5) ---
+        function renderBriefings() {
+            const grid = document.getElementById('briefing-cards-grid');
+            grid.innerHTML = '';
+
+            let attendedCount = 0;
+
+            briefings.forEach(brf => {
+                if (brf.attended) attendedCount++;
+                const isSpeaking = speakingBriefingId === brf.id;
+
+                grid.innerHTML += `
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border ${brf.attended ? 'border-emerald-200' : 'border-slate-200'} flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="bg-purple-100 text-purple-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">${brf.tag}</span>
+                                <span class="text-xs text-slate-500 font-semibold"><i class="fa-regular fa-clock mr-1"></i> ${brf.duration}</span>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 leading-snug">${brf.title}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">${brf.summary}</p>
+                            
+                            <div class="mt-4 bg-slate-50 rounded-2xl p-3.5 border border-slate-100">
+                                <p class="text-[11px] font-extrabold text-slate-700 uppercase mb-1.5">Poin Kunci Keselamatan:</p>
+                                <ul class="space-y-1.5 text-xs text-slate-600 list-disc pl-4">
+                                    ${brf.keyPoints.map(pt => `<li>${pt}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-slate-100 space-y-2.5">
+                            <!-- Audio Reader Button -->
+                            <button onclick="toggleAudioBriefing('${brf.id}')" class="w-full py-2.5 px-4 rounded-2xl border ${isSpeaking ? 'bg-purple-600 text-white border-purple-600' : 'bg-purple-50 hover:bg-purple-100 text-purple-900 border-purple-200'} text-xs font-bold transition flex items-center justify-center gap-2">
+                                ${isSpeaking
+                                    ? `<div class="flex items-end gap-0.5 h-4">
+                                         <span class="w-1 bg-white rounded-full sound-bar"></span>
+                                         <span class="w-1 bg-white rounded-full sound-bar"></span>
+                                         <span class="w-1 bg-white rounded-full sound-bar"></span>
+                                       </div>
+                                       <span>Hentikan Suara Briefing</span>`
+                                    : `<i class="fa-solid fa-volume-high"></i>
+                                       <span>Dengarkan Audio Briefing (TTS)</span>`
+                                }
+                            </button>
+
+                            <!-- Attendance Sign-Off -->
+                            ${brf.attended
+                                ? `<div class="w-full py-2.5 px-4 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold text-center">
+                                    <i class="fa-solid fa-circle-check mr-1"></i> Absensi P5M Tercatat
+                                   </div>`
+                                : `<button onclick="signBriefingAttendance('${brf.id}')" class="w-full py-2.5 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition active:scale-95">
+                                    <i class="fa-solid fa-signature mr-1"></i> Tandai Selesai & Absen (+15 Poin)
+                                   </button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('briefing-attended-count').textContent = `${attendedCount} / ${briefings.length} Modul`;
+        }
+
+        function toggleAudioBriefing(id) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            if (speakingBriefingId === id) {
+                speakingBriefingId = null;
+                renderBriefings();
+                return;
+            }
+
+            const brf = briefings.find(b => b.id === id);
+            if (!brf) return;
+
+            speakingBriefingId = id;
+            renderBriefings();
+
+            if ('speechSynthesis' in window) {
+                const textToSpeak = `Materi Safety Briefing: ${brf.title}. ${brf.summary}. Poin penting: ${brf.keyPoints.join('. ')}`;
+                const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                utterance.lang = 'id-ID';
+                utterance.rate = 1.0;
+                utterance.onend = () => {
+                    speakingBriefingId = null;
+                    renderBriefings();
+                };
+                window.speechSynthesis.speak(utterance);
+            } else {
+                showToast('Audio Briefing Aktif', 'Memutar simulasi suara panduan P5M.');
+            }
+        }
+
+        function signBriefingAttendance(id) {
+            const brf = briefings.find(b => b.id === id);
+            if (brf && !brf.attended) {
+                brf.attended = true;
+                renderBriefings();
+                addPoints(15, `Absensi Safety Briefing "${brf.title}" tercatat.`);
+            }
+        }
+
+        // --- 8. SUARA PEKERJA / KRITIK & SARAN (TAB 6) ---
+        function renderFeedbacks() {
+            const list = document.getElementById('feedback-list');
+            list.innerHTML = '';
+
+            feedbacks.forEach(fb => {
+                list.innerHTML += `
+                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-200/80 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">${fb.topic}</span>
+                            <span class="text-xs text-slate-400">${fb.author} • ${fb.time}</span>
+                        </div>
+                        <p class="text-sm text-slate-800 leading-relaxed">${fb.message}</p>
+
+                        ${fb.hseReply ? `
+                            <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-3.5 text-xs">
+                                <p class="font-extrabold text-emerald-900 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-shield-halved text-emerald-600"></i> Tanggapan Resmi Departemen HSE:
+                                </p>
+                                <p class="text-emerald-800 mt-1 leading-relaxed">${fb.hseReply}</p>
+                            </div>
+                        ` : `
+                            <div class="text-xs text-amber-700 bg-amber-50 px-3 py-2 rounded-xl border border-amber-200/60 inline-block">
+                                <i class="fa-regular fa-hourglass-half mr-1"></i> Menunggu evaluasi Komite P2K3
+                            </div>
+                        `}
+
+                        <div class="pt-2 flex items-center justify-between border-t border-slate-100">
+                            <button onclick="toggleVoteFeedback('${fb.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${fb.voted ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}">
+                                <i class="fa-solid fa-thumbs-up"></i> Dukung Usulan (${fb.votes})
+                            </button>
+                            <span class="text-[11px] text-slate-400">Komunikasi Dua Arah K3</span>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function toggleVoteFeedback(id) {
+            const fb = feedbacks.find(f => f.id === id);
+            if (fb) {
+                fb.voted = !fb.voted;
+                fb.votes += fb.voted ? 1 : -1;
+                renderFeedbacks();
+            }
+        }
+
+        document.getElementById('feedback-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const topic = document.getElementById('feedback-topic').value;
+            const msg = document.getElementById('feedback-message').value.trim();
+            const isAnon = document.getElementById('feedback-anon').checked;
+
+            feedbacks.unshift({
+                id: `FB-0${feedbacks.length + 1}`,
+                topic: topic,
+                author: isAnon ? 'Anonim' : 'Rizky Pratama',
+                time: 'Baru saja',
+                message: msg,
+                votes: 1,
+                voted: true,
+                hseReply: null
+            });
+
+            this.reset();
+            renderFeedbacks();
+            addPoints(15, 'Kritik & saran K3 Anda telah diterbitkan di dinding aspirasi.');
+        });
+
+        // --- 9. SOS & MSDS HELPERS ---
+        function triggerEmergency(type) {
+            closeModal('modal-sos');
+            showToast(`SINYAL SOS TERKIRIM: ${type.toUpperCase()}`, 'Lokasi GPS Anda & alarm darurat telah dikirim ke Pos Komando ERT & Klinik!');
+        }
+
+        function filterMsds() {
+            const q = document.getElementById('msds-search-input').value.toLowerCase();
+            document.querySelectorAll('.msds-item').forEach(el => {
+                el.style.display = el.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+            });
+        }
+
+        // --- INITIALIZE APP ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAnnouncements();
+            renderReportsTracker();
+            renderInspectionChecklist();
+            renderBriefings();
+            renderFeedbacks();
+        });
+    </script>
+</body>
+</html>
